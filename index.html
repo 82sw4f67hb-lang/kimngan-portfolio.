@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Lê Kim Ngân | Multimedia Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fdf6f8;
+            --card-bg: #ffffff;
+            --primary: #d67a94;
+            --primary-dark: #b85b75;
+            --text-main: #2d2d2d;
+            --text-light: #666666;
+            --border-color: #f0dce2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.65;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        nav {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--primary-dark);
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            margin-left: 18px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 55px 24px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(214, 122, 148, 0.1);
+            margin-bottom: 35px;
+        }
+
+        /* Dùng trực tiếp ảnh gốc và căn góc vào người */
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: 70% 62%;
+            border: 4px solid var(--border-color);
+            margin-bottom: 20px;
+            background-color: #f9e8ed;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--bg-color);
+            color: var(--primary-dark);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+            border: 1px solid var(--border-color);
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .hero .tagline {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        section {
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.03);
+            margin-bottom: 28px;
+        }
+
+        section h2 {
+            font-size: 1.35rem;
+            color: var(--primary-dark);
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed var(--border-color);
+        }
+
+        .info-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .info-item {
+            background: var(--bg-color);
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.92rem;
+        }
+
+        .info-item strong {
+            color: var(--primary-dark);
+        }
+
+        .skills-grid, .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .skill-card, .card-item {
+            background-color: var(--bg-color);
+            padding: 18px 20px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .skill-card h3, .card-item h3 {
+            font-size: 1rem;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+        }
+
+        .skill-card p, .card-item p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Khung ảnh gốc đầy đủ */
+        .photo-showcase {
+            background: var(--bg-color);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .photo-showcase img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .photo-caption {
+            padding: 12px 16px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .contact-btn {
+            text-decoration: none;
+            color: var(--text-main);
+            background: var(--bg-color);
+            padding: 11px 20px;
+            border-radius: 12px;
+            font-size: 0.94rem;
+            font-weight: 500;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+        }
+
+        .contact-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary-dark);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 600px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 1.65rem;
+            }
+            section {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#" class="logo">Kim Ngân.</a>
+            <div class="nav-links">
+                <a href="#about">Giới thiệu</a>
+                <a href="#skills">Kỹ năng</a>
+                <a href="#experience">Hành trình</a>
+                <a href="#gallery">Hình ảnh</a>
+                <a href="#contact">Liên hệ</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <img src="anh-goc.jpg" alt="Ảnh đại diện Nguyễn Lê Kim Ngân" class="avatar">
+            <div class="badge">Truyền thông đa phương tiện • RMIT</div>
+            <h1>Nguyễn Lê Kim Ngân</h1>
+            <p class="tagline">
+                Sinh viên Đại học RMIT với niềm đam mê dành cho Truyền thông đa phương tiện. Luôn chủ động học hỏi, tích cực trải nghiệm thực tế và sáng tạo những nội dung truyền cảm hứng.
+            </p>
+            <a href="#contact" class="btn">Liên hệ với mình</a>
+        </div>
+
+        <section id="about">
+            <h2>Đôi nét về bản thân</h2>
+            <p>
+                Chào bạn! Mình là Kim Ngân, hiện đang theo học tại <strong>Trường Đại học RMIT</strong> với định hướng phát triển chuyên sâu trong lĩnh vực <strong>Truyền thông đa phương tiện</strong>. Với tinh thần năng động và chủ động, mình luôn tìm kiếm cơ hội để kết nối lý thuyết trên giảng đường với các dự án và môi trường thực tế.
+            </p>
+            <div class="info-list">
+                <div class="info-item"><strong>Họ và tên:</strong> Nguyễn Lê Kim Ngân</div>
+                <div class="info-item"><strong>Ngày sinh:</strong> 20/08/2009</div>
+                <div class="info-item"><strong>Học vấn:</strong> Sinh viên Đại học RMIT</div>
+                <div class="info-item"><strong>Định hướng:</strong> Truyền thông đa phương tiện</div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Kỹ năng & Thế mạnh</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Kỹ năng giao tiếp</h3>
+                    <p>Tự tin trao đổi, lắng nghe và phối hợp hiệu quả trong làm việc nhóm cũng như khi kết nối với đối tác, cộng đồng.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Năng lực chuyên môn</h3>
+                    <p>Nền tảng kiến thức vững vàng trong quá trình học tập 2 năm qua, sẵn sàng ứng dụng vào các dự án truyền thông thực tế.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Đam mê & Chủ động</h3>
+                    <p>Nhiệt huyết với nghề, tinh thần tự học cao và luôn sẵn sàng đón nhận thử thách mới trong lĩnh vực sáng tạo.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2>Kinh nghiệm & Hoạt động</h2>
+            <div class="cards-grid">
+                <div class="card-item">
+                    <h3>2 năm học tập & rèn luyện</h3>
+                    <p>Tích lũy kiến thức nền tảng và tư duy sáng tạo trong môi trường học tập năng động, hướng đến chuẩn mực chuyên nghiệp của ngành Truyền thông đa phương tiện.</p>
+                </div>
+                <div class="card-item">
+                    <h3>Hoạt động thực hành & ngoại khóa</h3>
+                    <p>Tích cực, chủ động tham gia nhiều chương trình thực tế và hoạt động ngoại khóa liên quan đến ngành nghề để cọ xát và phát triển kỹ năng.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h2>Khoảnh khắc</h2>
+            <div class="photo-showcase">
+                <img src="anh-goc.jpg" alt="Ảnh gốc ngoài trời của Nguyễn Lê Kim Ngân">
+                <div class="photo-caption">Ảnh ngoại cảnh — Tông hồng nhẹ nhàng, năng động.</div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Thông tin liên hệ</h2>
+            <p>Mình rất vui khi được kết nối, trao đổi học tập hoặc hợp tác trong các dự án truyền thông sắp tới:</p>
+            <div class="contact-links">
+                <a href="mailto:ngancute1234@gmail.com" class="contact-btn">Email: ngancute1234@gmail.com</a>
+                <a href="tel:0812233444" class="contact-btn">Điện thoại: 0812 233 444</a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        © 2026 Nguyễn Lê Kim Ngân. Portfolio cá nhân.
+    </footer>
+
+</body>
+</html>
